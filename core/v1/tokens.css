@@ -1,0 +1,79 @@
+/* Hub — jetons de design v1 (partagés par tous les modules)
+   Ne jamais modifier une valeur de façon incompatible : publier /core/v2/ à la place. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* Thème sombre par défaut : graphite et bleu nuit */
+  --hub-bg: #080b12;
+  --hub-bg-glow: #0f1a33;
+  --hub-tile: #111723;
+  --hub-tile-2: #161d2b;
+  --hub-tile-sunk: #0c111b;
+  --hub-line: rgba(255, 255, 255, 0.07);
+  --hub-line-strong: rgba(255, 255, 255, 0.13);
+  --hub-ink: #e9edf5;
+  --hub-ink-2: #a9b3c4;
+  --hub-ink-3: #8390a5;
+  --hub-accent: #5b8cff;
+  --hub-accent-2: #7fd3ff;
+  --hub-accent-soft: rgba(91, 140, 255, 0.16);
+  --hub-up: #4cc9a0;
+  --hub-down: #f2896c;
+  --hub-warn: #e8b85a;
+  --hub-idle: #3a465c;
+  --hub-focus: #8fb2ff;
+
+  --hub-finance: #63c79a;
+  --hub-science: #93abf6;
+  --hub-spatial: #bca6f3;
+  --hub-hotellerie: #eba26c;
+
+  --hub-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hub-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --hub-r-tile: 20px;
+  --hub-r-inner: 12px;
+  --hub-r-pill: 999px;
+  --hub-gap: 14px;
+  --hub-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --hub-bg: #eef1f6;
+  --hub-bg-glow: #dfe7f7;
+  --hub-tile: #ffffff;
+  --hub-tile-2: #f6f8fb;
+  --hub-tile-sunk: #eef2f7;
+  --hub-line: rgba(16, 24, 40, 0.08);
+  --hub-line-strong: rgba(16, 24, 40, 0.16);
+  --hub-ink: #111827;
+  --hub-ink-2: #3f4a5c;
+  --hub-ink-3: #5b6678;
+  --hub-accent: #2f5fd6;
+  --hub-accent-2: #2b8fc7;
+  --hub-accent-soft: rgba(47, 95, 214, 0.1);
+  --hub-up: #12795a;
+  --hub-down: #b4471f;
+  --hub-warn: #9a6a07;
+  --hub-idle: #c3cad6;
+  --hub-focus: #2f5fd6;
+  --hub-finance: #1d6a48;
+  --hub-science: #2c4ca3;
+  --hub-spatial: #5a3d9e;
+  --hub-hotellerie: #9c4f18;
+  --hub-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 8px 24px rgba(16, 24, 40, 0.06);
+  color-scheme: light;
+}
