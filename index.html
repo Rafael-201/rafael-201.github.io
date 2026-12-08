@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sécurité : seules les ressources de ce site sont autorisées (aucun script, police ou traceur tiers). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Centre de contrôle</title>
+  <meta name="theme-color" content="#080b12">
+  <link rel="icon" href="/core/v1/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/core/v1/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/core/v1/tokens.css">
+  <link rel="stylesheet" href="/core/v1/hub.css">
+  <link rel="stylesheet" href="/app/home.css">
+  <script src="/core/v1/theme-boot.js"></script>
+  <script type="module" src="/core/v1/hub-nav.js"></script>
+  <script type="module" src="/app/home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="shell">
+    <hub-nav current="home"></hub-nav>
+    <main id="contenu" class="main" tabindex="-1">
+      <header class="page-head">
+        <div>
+          <h1>Tableau de bord</h1>
+          <p class="page-sub" id="today">Chargement…</p>
+        </div>
+        <div class="grow"></div>
+        <ul class="pills" id="freshness" aria-label="Fraîcheur des données"></ul>
+      </header>
+
+      <div class="bento" id="bento" aria-busy="true">
+        <section class="tile span-4" id="t-status" aria-labelledby="h-status"></section>
+        <section class="tile span-5" id="t-markets" aria-labelledby="h-markets"></section>
+        <section class="tile span-3" id="t-clock" aria-labelledby="h-clock"></section>
+        <section class="tile span-7" id="t-brief" aria-labelledby="h-brief"></section>
+        <section class="tile span-5" id="t-macro" aria-labelledby="h-macro"></section>
+        <section class="tile span-5" id="t-indices" aria-labelledby="h-indices"></section>
+        <section class="tile span-4" id="applications" aria-labelledby="h-apps"></section>
+        <section class="tile span-3" id="t-sources" aria-labelledby="h-sources"></section>
+      </div>
+      <noscript><p>Le tableau de bord a besoin de JavaScript.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+ "_aide": "Registre des modules du hub. Ajouter un module = une entrée. status : active (en service), planned (en préparation), slot (emplacement libre). 'manifest' sert tant que le module ne publie pas son propre hub.json (phase 1 pour La Veille).",
+ "version": 1,
+ "modules": [
+  {
+   "id": "veille",
+   "name": "La Veille",
+   "path": "/Veille/",
+   "icon": "news",
+   "status": "active",
+   "description": "Actualités · finance, science, spatial, hôtellerie",
+   "manifest": {
+    "datasets": [
+     {"id": "briefing", "label": "Briefing", "path": "/Veille/summaries.json", "max_age_h": 26},
+     {"id": "marches", "label": "Marchés", "path": "/Veille/markets.json", "max_age_h": 26},
+     {"id": "sources", "label": "Sources RSS", "path": "/Veille/status.json", "max_age_h": 26},
+     {"id": "lancements", "label": "Lancements", "path": "/Veille/launches.json", "max_age_h": 26}
+    ]
+   }
+  },
+  {
+   "id": "macro-lab",
+   "name": "Macro Lab",
+   "path": "/macro-lab/",
+   "icon": "chart",
+   "status": "planned",
+   "description": "Environnement macroéconomique",
+   "manifest": {"datasets": []}
+  },
+  {
+   "id": "slot-1",
+   "name": "Emplacement libre",
+   "path": "#applications",
+   "icon": "slot",
+   "status": "slot",
+   "description": "Futur module"
+  }
+ ]
+}
