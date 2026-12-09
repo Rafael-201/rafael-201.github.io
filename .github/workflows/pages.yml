@@ -29,7 +29,7 @@ jobs:
       - name: Vérifier les fichiers publiés
         run: |
           python3 -c "import json; json.load(open('modules.json'))"
-          if grep -RInE "(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)" --exclude-dir=.git .; then
+          if grep -RInE "(ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)" --exclude-dir=.git --exclude-dir=.github --exclude=pages.yml .; then
             echo "Motif de secret détecté : publication annulée." && exit 1
           fi
 
