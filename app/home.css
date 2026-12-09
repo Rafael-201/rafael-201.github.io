@@ -68,3 +68,144 @@
 .next-body p { margin: 0; font-size: 13px; }
 .next-plus { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; border: 1px dashed var(--hub-line-strong); color: var(--hub-ink-3); }
 .next-plus svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+
+/* =====================================================================
+   Ambiance : fond de ville nocturne, tuiles en verre, mouvements doux
+   ===================================================================== */
+
+:root {
+  --amb-fog: rgba(255, 70, 190, 0.16);
+  --amb-fog-2: rgba(130, 90, 255, 0.14);
+  --amb-veil: linear-gradient(180deg, rgba(6, 5, 13, 0.62) 0%, rgba(6, 5, 13, 0.18) 38%, rgba(6, 5, 13, 0.1) 70%, rgba(6, 5, 13, 0.4) 100%);
+  --amb-spot: rgba(220, 130, 255, 0.11);
+  --amb-glass: rgba(17, 18, 34, 0.62);
+  --amb-glass-soft: rgba(17, 18, 34, 0.34);
+  --amb-edge: rgba(255, 255, 255, 0.09);
+  --amb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme="light"] {
+  --amb-fog: rgba(255, 170, 215, 0.34);
+  --amb-fog-2: rgba(170, 150, 255, 0.22);
+  --amb-veil: linear-gradient(180deg, rgba(244, 242, 251, 0.7) 0%, rgba(244, 242, 251, 0.25) 40%, rgba(244, 242, 251, 0.15) 75%, rgba(244, 242, 251, 0.45) 100%);
+  --amb-spot: rgba(47, 95, 214, 0.07);
+  --amb-glass: rgba(255, 255, 255, 0.7);
+  --amb-glass-soft: rgba(255, 255, 255, 0.42);
+  --amb-edge: rgba(16, 24, 40, 0.09);
+}
+
+/* Couleur d'attente avant que la ville soit dessinée */
+body { background: linear-gradient(180deg, #06050d, #150a28 55%, #3b1048) fixed; }
+:root[data-theme="light"] body { background: linear-gradient(180deg, #f4f2fb, #ece5f7 55%, #f6dcec) fixed; }
+
+.amb { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.amb-city {
+  position: absolute; top: -20px; left: -24px;
+  width: calc(100% + 48px); height: calc(100% + 40px);
+  opacity: 0; transition: transform 1.6s var(--amb-ease), opacity 0.9s ease;
+}
+.amb-city.is-ready { opacity: 1; }
+.amb-fog {
+  position: absolute; left: -30%; width: 160%; bottom: -5%; height: 60%;
+  background: radial-gradient(50% 50% at 50% 60%, var(--amb-fog), transparent 70%);
+  animation: amb-drift 52s ease-in-out infinite alternate;
+}
+.amb-fog-2 {
+  bottom: 22%; height: 42%;
+  background: radial-gradient(50% 50% at 50% 50%, var(--amb-fog-2), transparent 70%);
+  animation-duration: 76s; animation-direction: alternate-reverse;
+}
+.amb-veil { position: absolute; inset: 0; background: var(--amb-veil); }
+
+/* Petits engins volants qui traversent le ciel (thème sombre seulement) */
+.amb-craft {
+  position: absolute; left: 0; width: 3px; height: 3px; border-radius: 50%;
+  background: #ffe0f6; box-shadow: 0 0 6px 2px rgba(255, 120, 220, 0.65);
+  animation: amb-fly 110s linear infinite, amb-blink 2.6s steps(1) infinite;
+}
+.amb-craft.c1 { top: 21%; animation-duration: 95s, 2.6s; animation-delay: -30s, 0s; }
+.amb-craft.c2 { top: 30%; animation-duration: 140s, 3.1s; animation-delay: -85s, -1s; animation-direction: reverse, normal; }
+.amb-craft.c3 { top: 15%; width: 2px; height: 2px; animation-duration: 170s, 2.2s; animation-delay: -10s, -0.4s; }
+:root[data-theme="light"] .amb-crafts { display: none; }
+
+.amb-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+@keyframes amb-drift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+@keyframes amb-fly { from { transform: translateX(-4vw); } to { transform: translateX(104vw); } }
+@keyframes amb-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---------- Tuiles en verre ---------- */
+.bento.home .tile {
+  background: var(--hub-tile);
+  background: var(--amb-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border-color: var(--amb-edge);
+  transition: transform 0.5s var(--amb-ease), box-shadow 0.5s var(--amb-ease), border-color 0.35s ease, background-color 0.35s ease;
+  animation: amb-rise 0.75s var(--amb-ease) backwards;
+}
+.bento.home .tile-macro { animation-delay: 0.08s; }
+.bento.home .tile-next { animation-delay: 0.16s; background: var(--amb-glass-soft); }
+.page-head { animation: amb-rise 0.6s var(--amb-ease) backwards; }
+
+/* Reflet qui suit le curseur dans la tuile */
+.bento.home .tile::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), var(--amb-spot), transparent 62%);
+  opacity: 0; transition: opacity 0.45s ease;
+}
+.bento.home .tile > * { position: relative; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bento.home .tile:hover {
+    z-index: 2;
+    transform: translateY(-3px) scale(1.018);
+    border-color: var(--hub-line-strong);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 26px 60px rgba(0, 0, 0, 0.42);
+  }
+  .bento.home .tile-veille:hover { transform: translateY(-3px) scale(1.01); }
+  .bento.home .tile:hover::before { opacity: 1; }
+  :root[data-theme="light"] .bento.home .tile:hover { box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 22px 50px rgba(60, 40, 120, 0.16); }
+
+  .brief-item:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--c) 45%, transparent);
+    background: color-mix(in srgb, var(--c) 9%, var(--hub-tile-sunk));
+  }
+  .tile-link, .theme-btn, .cta { transition: color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--amb-ease); }
+  .tile-link:hover { transform: translate(2px, -2px); }
+  .theme-btn:hover { transform: translateY(-1px); }
+}
+
+/* Rubriques du briefing : arrivée en cascade, surface translucide */
+.brief-item {
+  background: color-mix(in srgb, var(--hub-tile-sunk) 72%, transparent);
+  transition: transform 0.35s var(--amb-ease), border-color 0.3s ease, background-color 0.3s ease;
+  animation: amb-rise 0.6s var(--amb-ease) backwards;
+}
+.brief-item:nth-child(2) { animation-delay: 0.06s; }
+.brief-item:nth-child(3) { animation-delay: 0.12s; }
+.brief-item:nth-child(4) { animation-delay: 0.18s; }
+
+.theme-btn {
+  background: var(--amb-glass);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* Petits signes de vie */
+.pill .dot.fresh { animation: amb-pulse 2.8s ease-out infinite; }
+.ring-bg.dashed { transform-box: fill-box; transform-origin: center; animation: amb-spin 60s linear infinite; }
+.next-plus { transition: transform 0.5s var(--amb-ease), color 0.3s ease, border-color 0.3s ease; }
+.tile-next:hover .next-plus { transform: rotate(90deg); color: var(--hub-accent); border-color: var(--hub-accent); }
+
+@keyframes amb-rise { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+@keyframes amb-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hub-up) 55%, transparent); }
+  100% { box-shadow: 0 0 0 7px transparent; }
+}
+@keyframes amb-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-fog, .amb-craft, .bento.home .tile, .brief-item, .page-head, .pill .dot.fresh, .ring-bg.dashed { animation: none; }
+  .amb-city, .bento.home .tile, .brief-item { transition: none; }
+  .bento.home .tile:hover, .brief-item:hover { transform: none; }
+}

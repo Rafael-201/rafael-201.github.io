@@ -2,6 +2,7 @@
 // Lit uniquement les fichiers légers publiés par La Veille (même domaine).
 
 import { h, s, getJSON, freshness, FRESH_LABEL, longDay, stamp, ago, currentTheme, setTheme } from "/core/v1/hub.js";
+import { startAmbiance } from "/app/ambiance.js";
 
 const CATS = [
   { id: "finance", label: "Finance" },
@@ -102,6 +103,7 @@ function tileNext() {
 
 async function main() {
   $("today").textContent = `${longDay()} · Genève`;
+  startAmbiance();
   themeButton();
   tileMacro();
   tileNext();
