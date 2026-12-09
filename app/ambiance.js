@@ -1,4 +1,4 @@
-// Ambiance de l'accueil : ville de nuit dessinée en fond (originale, générée au chargement),
+// Ambiance de l'accueil : image de nuit en fond (ville pâle dessinée en thème clair),
 // légère traînée lumineuse derrière la souris, reflet qui suit le curseur sur les tuiles.
 // Tout se désactive avec « réduire les animations » ; traînée et reflets seulement avec une souris.
 
@@ -149,29 +149,36 @@ function drawCity(canvas) {
 }
 
 function backdrop() {
+  // Thème sombre : l'image de fond (app/fond-nuit.webp). Thème clair : la ville pâle dessinée.
+  const scene = document.createElement("div");
+  scene.className = "amb-scene";
   const city = document.createElement("canvas");
   city.className = "amb-city";
+  const photo = document.createElement("div");
+  photo.className = "amb-photo";
+  scene.append(city, photo);
+
   const root = document.createElement("div");
   root.className = "amb";
   root.setAttribute("aria-hidden", "true");
-  root.append(city);
-  for (const cls of ["amb-fog amb-fog-1", "amb-fog amb-fog-2"]) {
+  root.append(scene);
+  for (const cls of ["amb-neon", "amb-fog amb-fog-1", "amb-fog amb-fog-2", "amb-veil"]) {
     const d = document.createElement("div"); d.className = cls; root.append(d);
   }
-  const crafts = document.createElement("div");
-  crafts.className = "amb-crafts";
-  for (const n of [1, 2, 3]) { const c = document.createElement("span"); c.className = "amb-craft c" + n; crafts.append(c); }
-  root.append(crafts);
-  const veil = document.createElement("div"); veil.className = "amb-veil"; root.append(veil);
   document.body.prepend(root);
 
-  const paint = () => { drawCity(city); city.classList.add("is-ready"); };
+  // L'image apparaît en fondu une fois chargée.
+  const img = new Image();
+  img.onload = () => photo.classList.add("is-ready");
+  img.src = "/app/fond-nuit.webp";
+
+  const paint = () => { if (currentTheme() === "light") drawCity(city); city.classList.add("is-ready"); };
   requestAnimationFrame(paint);
   let t = 0;
   addEventListener("resize", () => { clearTimeout(t); t = setTimeout(paint, 150); });
   document.addEventListener("hub:theme", paint);
 
-  // Parallaxe douce : la ville glisse de quelques pixels à l'opposé de la souris.
+  // Parallaxe douce : le décor glisse de quelques pixels à l'opposé de la souris.
   if (!finePointer.matches) return;
   let tx = 0, ty = 0, queued = false;
   addEventListener("pointermove", (e) => {
@@ -180,7 +187,7 @@ function backdrop() {
     ty = (e.clientY / innerHeight - 0.5) * -9;
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; city.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`; });
+    requestAnimationFrame(() => { queued = false; scene.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`; });
   }, { passive: true });
 }
 

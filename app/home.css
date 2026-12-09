@@ -74,9 +74,9 @@
    ===================================================================== */
 
 :root {
-  --amb-fog: rgba(255, 70, 190, 0.16);
-  --amb-fog-2: rgba(130, 90, 255, 0.14);
-  --amb-veil: linear-gradient(180deg, rgba(6, 5, 13, 0.62) 0%, rgba(6, 5, 13, 0.18) 38%, rgba(6, 5, 13, 0.1) 70%, rgba(6, 5, 13, 0.4) 100%);
+  --amb-fog: rgba(255, 70, 160, 0.08);
+  --amb-fog-2: rgba(130, 90, 255, 0.07);
+  --amb-veil: linear-gradient(180deg, rgba(6, 5, 13, 0.45) 0%, rgba(6, 5, 13, 0.05) 35%, rgba(6, 5, 13, 0) 70%, rgba(6, 5, 13, 0.25) 100%);
   --amb-spot: rgba(220, 130, 255, 0.11);
   --amb-glass: rgba(17, 18, 34, 0.62);
   --amb-glass-soft: rgba(17, 18, 34, 0.34);
@@ -94,16 +94,34 @@
 }
 
 /* Couleur d'attente avant que la ville soit dessinée */
-body { background: linear-gradient(180deg, #06050d, #150a28 55%, #3b1048) fixed; }
+body { background: #07050b; }
 :root[data-theme="light"] body { background: linear-gradient(180deg, #f4f2fb, #ece5f7 55%, #f6dcec) fixed; }
 
 .amb { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.amb-city {
+.amb-scene {
   position: absolute; top: -20px; left: -24px;
   width: calc(100% + 48px); height: calc(100% + 40px);
-  opacity: 0; transition: transform 1.6s var(--amb-ease), opacity 0.9s ease;
+  transition: transform 1.6s var(--amb-ease);
 }
-.amb-city.is-ready { opacity: 1; }
+.amb-city, .amb-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity 0.9s ease;
+}
+.amb-photo { background: url("/app/fond-nuit.webp") center 62% / cover no-repeat; }
+:root:not([data-theme="light"]) .amb-photo.is-ready { opacity: 1; }
+:root[data-theme="light"] .amb-city.is-ready { opacity: 1; }
+
+/* Néon de la fenêtre qui « respire » et grésille de temps en temps */
+.amb-neon {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(32% 42% at 82% 58%, rgba(255, 90, 120, 0.16), transparent 70%),
+    radial-gradient(22% 40% at 22% 40%, rgba(150, 70, 255, 0.12), transparent 70%);
+  mix-blend-mode: screen;
+  animation: amb-breathe 7s ease-in-out infinite alternate, amb-flicker 11s steps(1) infinite;
+}
+:root[data-theme="light"] .amb-neon { display: none; }
+
 .amb-fog {
   position: absolute; left: -30%; width: 160%; bottom: -5%; height: 60%;
   background: radial-gradient(50% 50% at 50% 60%, var(--amb-fog), transparent 70%);
@@ -116,22 +134,11 @@ body { background: linear-gradient(180deg, #06050d, #150a28 55%, #3b1048) fixed;
 }
 .amb-veil { position: absolute; inset: 0; background: var(--amb-veil); }
 
-/* Petits engins volants qui traversent le ciel (thème sombre seulement) */
-.amb-craft {
-  position: absolute; left: 0; width: 3px; height: 3px; border-radius: 50%;
-  background: #ffe0f6; box-shadow: 0 0 6px 2px rgba(255, 120, 220, 0.65);
-  animation: amb-fly 110s linear infinite, amb-blink 2.6s steps(1) infinite;
-}
-.amb-craft.c1 { top: 21%; animation-duration: 95s, 2.6s; animation-delay: -30s, 0s; }
-.amb-craft.c2 { top: 30%; animation-duration: 140s, 3.1s; animation-delay: -85s, -1s; animation-direction: reverse, normal; }
-.amb-craft.c3 { top: 15%; width: 2px; height: 2px; animation-duration: 170s, 2.2s; animation-delay: -10s, -0.4s; }
-:root[data-theme="light"] .amb-crafts { display: none; }
-
 .amb-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
 
+@keyframes amb-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes amb-flicker { 0%, 61%, 63.5%, 100% { filter: none; } 62%, 63% { filter: brightness(0.6); } }
 @keyframes amb-drift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
-@keyframes amb-fly { from { transform: translateX(-4vw); } to { transform: translateX(104vw); } }
-@keyframes amb-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 /* ---------- Tuiles en verre ---------- */
 .bento.home .tile {
@@ -205,7 +212,7 @@ body { background: linear-gradient(180deg, #06050d, #150a28 55%, #3b1048) fixed;
 @keyframes amb-spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .amb-fog, .amb-craft, .bento.home .tile, .brief-item, .page-head, .pill .dot.fresh, .ring-bg.dashed { animation: none; }
-  .amb-city, .bento.home .tile, .brief-item { transition: none; }
+  .amb-fog, .amb-neon, .bento.home .tile, .brief-item, .page-head, .pill .dot.fresh, .ring-bg.dashed { animation: none; }
+  .amb-scene, .bento.home .tile, .brief-item { transition: none; }
   .bento.home .tile:hover, .brief-item:hover { transform: none; }
 }
