@@ -15,7 +15,6 @@ const MACRO_ROWS = ["Régime du cycle", "Inflation", "Croissance", "Politique mo
 const $ = (id) => document.getElementById(id);
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 const str = (v) => (typeof v === "string" ? v : "");
-const arrow = () => s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, s("path", { d: "M7 17 17 7M9 7h8v8" }));
 
 function ring(label, { dashed = false } = {}) {
   return h("div", { class: "ring" }, [
@@ -29,7 +28,6 @@ function tileVeille(summ) {
   const rub = isObj(summ?.rubriques) ? summ.rubriques : {};
   const items = CATS.filter((c) => isObj(rub[c.id]) && str(rub[c.id].titre));
   const f = summ ? freshness(summ.generated_at, 26) : { state: "down", ageH: null };
-  const nPts = items.reduce((n, c) => n + (Array.isArray(rub[c.id].points) ? rub[c.id].points.length : 0), 0);
 
   $("t-veille").replaceChildren(
     h("div", { class: "tile-head" }, [
@@ -39,7 +37,6 @@ function tileVeille(summ) {
       h("span", { class: "grow" }),
       h("span", { class: "pill", title: `Briefing : ${FRESH_LABEL[f.state]}${f.ageH != null ? " · " + ago(f.ageH) : ""}` },
         [h("span", { class: ["dot", f.state] }), "Briefing", h("b", { class: "num" }, summ ? stamp(summ.generated_at) : "—")]),
-      h("a", { class: "tile-link", href: "/Veille/", "aria-label": "Ouvrir La Veille", title: "Ouvrir La Veille" }, arrow()),
     ]),
     items.length
       ? h("ol", { class: "brief" }, items.map((c) => {
@@ -52,7 +49,6 @@ function tileVeille(summ) {
         }))
       : h("p", { class: "empty" }, "Le briefing du jour n'est pas encore disponible."),
     h("div", { class: "tile-foot row" }, [
-      h("span", {}, items.length ? `${nPts} points rédigés à partir des articles des dernières 30 heures` : ""),
       h("span", { class: "grow" }),
       h("a", { class: "cta", href: "/Veille/" }, "Ouvrir La Veille →"),
     ]),
