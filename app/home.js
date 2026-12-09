@@ -69,7 +69,6 @@ function tileMacro() {
       ring("—", { dashed: true }),
       h("dl", { class: "macro-list" }, MACRO_ROWS.flatMap((r) => [h("dt", {}, r), h("dd", { class: "num muted" }, "—")])),
     ]),
-    h("p", { class: "tile-foot" }, "Les indicateurs s'afficheront ici dès que Macro Lab publiera ses données."),
   );
 }
 
