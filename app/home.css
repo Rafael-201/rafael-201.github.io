@@ -190,3 +190,38 @@ body { background: #07050b; }
   .amb-scene, .bento.home .tile, .brief-item { transition: none; }
   .bento.home .tile:hover, .brief-item:hover { transform: none; }
 }
+
+/* ---------- Titre « Centre de contrôle » : plaque de verre et ses doubles empilés ---------- */
+.title-plate { position: relative; display: inline-block; margin: 18px 0 12px 22px; isolation: isolate; }
+.title-plate h1 {
+  position: relative; margin: 0; padding: 12px 28px 13px;
+  font-size: 28px; font-weight: 500; letter-spacing: -0.01em; color: #fbeefa;
+  border-radius: 14px;
+  background: linear-gradient(100deg, rgba(118, 48, 150, 0.42), rgba(62, 18, 62, 0.36) 48%, rgba(214, 62, 78, 0.46));
+  border: 1px solid rgba(255, 205, 235, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 26px rgba(255, 120, 170, 0.14),
+    0 12px 40px rgba(220, 50, 90, 0.22);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  text-shadow: 0 0 18px rgba(255, 190, 230, 0.35);
+}
+.title-plate::before, .title-plate::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px;
+  background: linear-gradient(100deg, rgba(150, 40, 130, 0.26), rgba(205, 52, 72, 0.22));
+  border: 1px solid rgba(255, 160, 205, 0.16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: transform 0.7s var(--amb-ease), opacity 0.7s ease;
+}
+.title-plate::before { transform: translate(-11px, -9px) rotate(-1.4deg); opacity: 0.8; }
+.title-plate::after { transform: translate(-21px, -16px) rotate(-2.8deg); opacity: 0.45; }
+@media (hover: hover) and (pointer: fine) {
+  .title-plate:hover::before { transform: translate(-15px, -12px) rotate(-2.4deg); }
+  .title-plate:hover::after { transform: translate(-29px, -21px) rotate(-4.6deg); opacity: 0.55; }
+}
+@media (max-width: 680px) {
+  .title-plate { margin: 14px 0 10px 16px; }
+  .title-plate h1 { font-size: 22px; padding: 10px 20px 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .title-plate::before, .title-plate::after { transition: none; } }
