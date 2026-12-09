@@ -89,7 +89,7 @@ function tileNext() {
 }
 
 async function main() {
-  $("today").textContent = `${longDay()} · Genève`;
+  $("today").textContent = longDay();
   startAmbiance();
   tileMacro();
   tileNext();
