@@ -15,35 +15,26 @@
   <link rel="stylesheet" href="/core/v1/hub.css">
   <link rel="stylesheet" href="/app/home.css">
   <script src="/core/v1/theme-boot.js"></script>
-  <script type="module" src="/core/v1/hub-nav.js"></script>
   <script type="module" src="/app/home.js"></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
-  <div class="shell">
-    <hub-nav current="home"></hub-nav>
-    <main id="contenu" class="main" tabindex="-1">
-      <header class="page-head">
-        <div>
-          <h1>Tableau de bord</h1>
-          <p class="page-sub" id="today">Chargement…</p>
-        </div>
-        <div class="grow"></div>
-        <ul class="pills" id="freshness" aria-label="Fraîcheur des données"></ul>
-      </header>
-
-      <div class="bento" id="bento" aria-busy="true">
-        <section class="tile span-4" id="t-status" aria-labelledby="h-status"></section>
-        <section class="tile span-5" id="t-markets" aria-labelledby="h-markets"></section>
-        <section class="tile span-3" id="t-clock" aria-labelledby="h-clock"></section>
-        <section class="tile span-7" id="t-brief" aria-labelledby="h-brief"></section>
-        <section class="tile span-5" id="t-macro" aria-labelledby="h-macro"></section>
-        <section class="tile span-5" id="t-indices" aria-labelledby="h-indices"></section>
-        <section class="tile span-4" id="applications" aria-labelledby="h-apps"></section>
-        <section class="tile span-3" id="t-sources" aria-labelledby="h-sources"></section>
+  <main id="contenu" class="page" tabindex="-1">
+    <header class="page-head">
+      <div>
+        <h1>Centre de contrôle</h1>
+        <p class="page-sub" id="today">Chargement…</p>
       </div>
-      <noscript><p>Le tableau de bord a besoin de JavaScript.</p></noscript>
-    </main>
-  </div>
+      <div class="grow"></div>
+      <button type="button" class="theme-btn" id="theme-btn">Thème clair</button>
+    </header>
+
+    <div class="bento home" id="bento" aria-busy="true">
+      <section class="tile tile-veille" id="t-veille" aria-labelledby="h-veille"></section>
+      <section class="tile tile-macro" id="t-macro" aria-labelledby="h-macro"></section>
+      <section class="tile tile-next" id="t-next" aria-labelledby="h-next"></section>
+    </div>
+    <noscript><p>Le tableau de bord a besoin de JavaScript.</p></noscript>
+  </main>
 </body>
 </html>
