@@ -107,7 +107,7 @@ body { background: #07050b; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   opacity: 0; transition: opacity 0.9s ease;
 }
-.amb-photo { background: url("/app/fond-nuit.webp") center 62% / cover no-repeat; }
+.amb-photo { background: url("/app/fond-nuit.webp") center bottom / cover no-repeat; }
 :root:not([data-theme="light"]) .amb-photo.is-ready { opacity: 1; }
 :root[data-theme="light"] .amb-city.is-ready { opacity: 1; }
 
@@ -115,7 +115,7 @@ body { background: #07050b; }
 .amb-neon {
   position: absolute; inset: 0;
   background:
-    radial-gradient(32% 42% at 82% 58%, rgba(255, 90, 120, 0.16), transparent 70%),
+    radial-gradient(30% 40% at 72% 50%, rgba(255, 80, 70, 0.16), transparent 70%),
     radial-gradient(22% 40% at 22% 40%, rgba(150, 70, 255, 0.12), transparent 70%);
   mix-blend-mode: screen;
   animation: amb-breathe 7s ease-in-out infinite alternate, amb-flicker 11s steps(1) infinite;
