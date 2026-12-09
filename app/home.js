@@ -1,7 +1,7 @@
 // Accueil du hub : trois tuiles Bento — La Veille, Diagnostic macro, À venir.
 // Lit uniquement les fichiers légers publiés par La Veille (même domaine).
 
-import { h, s, getJSON, freshness, FRESH_LABEL, longDay, stamp, ago, currentTheme, setTheme } from "/core/v1/hub.js";
+import { h, s, getJSON, freshness, FRESH_LABEL, longDay, stamp, ago } from "/core/v1/hub.js";
 import { startAmbiance } from "/app/ambiance.js";
 
 const CATS = [
@@ -16,17 +16,6 @@ const $ = (id) => document.getElementById(id);
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 const str = (v) => (typeof v === "string" ? v : "");
 const arrow = () => s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, s("path", { d: "M7 17 17 7M9 7h8v8" }));
-
-function themeButton() {
-  const btn = $("theme-btn");
-  const sync = () => {
-    const dark = currentTheme() === "dark";
-    btn.textContent = dark ? "Thème clair" : "Thème sombre";
-    btn.setAttribute("aria-label", dark ? "Passer au thème clair" : "Passer au thème sombre");
-  };
-  btn.addEventListener("click", () => { setTheme(currentTheme() === "dark" ? "light" : "dark"); sync(); });
-  sync();
-}
 
 function ring(label, { dashed = false } = {}) {
   return h("div", { class: "ring" }, [
@@ -45,7 +34,6 @@ function tileVeille(summ) {
   $("t-veille").replaceChildren(
     h("div", { class: "tile-head" }, [
       h("div", { class: "tile-title" }, [
-        h("span", { class: "tile-kicker" }, "Application"),
         h("h2", { id: "h-veille" }, "La Veille"),
       ]),
       h("span", { class: "grow" }),
@@ -76,7 +64,6 @@ function tileMacro() {
   $("t-macro").replaceChildren(
     h("div", { class: "tile-head" }, [
       h("div", { class: "tile-title" }, [
-        h("span", { class: "tile-kicker" }, "Application"),
         h("h2", { id: "h-macro" }, "Diagnostic macro"),
       ]),
       h("span", { class: "grow" }),
@@ -104,7 +91,6 @@ function tileNext() {
 async function main() {
   $("today").textContent = `${longDay()} · Genève`;
   startAmbiance();
-  themeButton();
   tileMacro();
   tileNext();
   tileVeille(await getJSON("/Veille/summaries.json"));
