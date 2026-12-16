@@ -11,7 +11,7 @@
       "zones": [
         {
           "id": "panneau",
-          "label": "Le panneau",
+          "label": "News",
           "kicker": "Les actualités",
           "lede": "La Veille : finance, science, spatial, hôtellerie.",
           "vers": "#panneau",
@@ -35,10 +35,10 @@
             ]
           ],
           "cadre": [
-            1004,
-            449,
-            188,
-            229
+            1005,
+            450,
+            186,
+            227
           ]
         },
         {
@@ -79,15 +79,15 @@
             ]
           ],
           "cadre": [
-            1297,
+            1298,
             589,
-            274,
-            212
+            271,
+            210
           ]
         },
         {
           "id": "banc",
-          "label": "Le banc",
+          "label": "Sport",
           "kicker": "L'entraînement",
           "lede": "Le sport.",
           "vers": "#banc",
@@ -115,20 +115,19 @@
             ]
           ],
           "cadre": [
-            214,
+            215,
             676,
-            169,
-            96
+            166,
+            95
           ]
         }
       ]
     },
     "panneau": {
-      "titre": "Le panneau",
+      "titre": "News",
       "image": "panneau.webp",
       "w": 3200,
       "h": 1800,
-      "serve_w": 2560,
       "zones": [
         {
           "id": "finance",
@@ -366,10 +365,10 @@
             ]
           ],
           "cadre": [
-            381,
+            382,
             533,
-            545,
-            313
+            543,
+            312
           ]
         },
         {
@@ -408,8 +407,8 @@
           "cadre": [
             478,
             51,
-            1120,
-            399
+            1119,
+            398
           ]
         }
       ],
@@ -421,7 +420,7 @@
       ]
     },
     "banc": {
-      "titre": "Le banc",
+      "titre": "Sport",
       "image": "banc.webp",
       "w": 1672,
       "h": 941,
@@ -500,10 +499,10 @@
             ]
           ],
           "cadre": [
-            217,
-            291,
-            911,
-            493
+            218,
+            292,
+            909,
+            490
           ]
         }
       ],

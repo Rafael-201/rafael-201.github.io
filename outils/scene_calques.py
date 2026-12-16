@@ -1,7 +1,8 @@
 """Prépare les images et les calques de la scène d'accueil (app/scene/).
 
 Pour chaque vue de app/scene.json :
-- <vue>.webp : l'image servie (réduite à serve_w si indiqué) ;
+- <vue>.webp : l'image servie ; sous 2400 px de large, elle est servie en double résolution
+  (agrandissement Lanczos + accentuation légère) pour rester nette sur les écrans haute densité ;
 - <vue>-<zone>-eclat.webp : la zone éclaircie, découpée à sa forme et recadrée sur elle ;
 - <vue>-<zone>-ombre.webp : tout le reste assombri, bord fondu (demi-résolution, étirée à l'affichage).
 Le cadre de chaque calque d'éclat est réécrit dans scene.json (« cadre »).
@@ -31,6 +32,14 @@ def mask(shape_pts, w, h, feather):
     return m
 
 
+def crisp(img, up):
+    """Agrandit (Lanczos) puis accentue légèrement les contours (masque flou)."""
+    if up != 1:
+        img = cv2.resize(img, None, fx=up, fy=up, interpolation=cv2.INTER_LANCZOS4)
+    blur = cv2.GaussianBlur(img, (0, 0), 1.1 * up)
+    return cv2.addWeighted(img, 1.55, blur, -0.55, 0)
+
+
 def save_webp(bgra_or_bgr, path, quality):
     if bgra_or_bgr.shape[2] == 4:
         img = Image.fromarray(cv2.cvtColor(bgra_or_bgr, cv2.COLOR_BGRA2RGBA))
@@ -45,15 +54,17 @@ def main():
         src = cv2.imread(SRC + vid + ".png", cv2.IMREAD_COLOR)
         h, w = src.shape[:2]
         assert (w, h) == (vue["w"], vue["h"]), (vid, w, h)
-        sw = vue.get("serve_w", w)
-        served = src if sw == w else cv2.resize(src, (sw, round(h * sw / w)), interpolation=cv2.INTER_AREA)
-        save_webp(served, OUT + vue["image"], 84)
+        up = 2 if w < 2400 else 1
+        big = crisp(src, up)
+        save_webp(big, OUT + vue["image"], 86)
+        H2, W2 = big.shape[:2]
 
         for z in vue["zones"]:
             # éclat : la zone éclaircie et un peu plus saturée, bord net à peine adouci
-            m = mask(z["forme"], w, h, max(1.6, w * 0.0022))
+            forme2 = [[x * up, y * up] for x, y in z["forme"]]
+            m = mask(forme2, W2, H2, max(1.6, W2 * 0.0022))
             # gain proportionnel à la luminosité : les reflets et néons montent, les fonds sombres bougent peu
-            f = src.astype(np.float32)
+            f = big.astype(np.float32)
             gain = 1 + (z.get("eclat", 1.35) - 1) * 1.6 * (f / 255.0)
             lit = np.clip(f * gain, 0, 255).astype(np.uint8)
             hsv = cv2.cvtColor(lit, cv2.COLOR_BGR2HSV)
@@ -61,10 +72,13 @@ def main():
             lit = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
             ys, xs = np.where(m > 2)
             x0, y0 = max(0, xs.min() - 2), max(0, ys.min() - 2)
-            x1, y1 = min(w, xs.max() + 3), min(h, ys.max() + 3)
+            x0, y0 = x0 - x0 % up, y0 - y0 % up
+            x1, y1 = min(W2, xs.max() + 3), min(H2, ys.max() + 3)
+            x1, y1 = x1 + (-(x1 - x0)) % up, y1 + (-(y1 - y0)) % up
             bgra = np.dstack([lit[y0:y1, x0:x1], m[y0:y1, x0:x1]])
             save_webp(bgra, f"{OUT}{vid}-{z['id']}-eclat.webp", 86)
-            z["cadre"] = [int(x0), int(y0), int(x1 - x0), int(y1 - y0)]
+            # cadre en pixels de l'image d'origine (coordonnées de scene.json)
+            z["cadre"] = [int(x0 // up), int(y0 // up), int((x1 - x0) // up), int((y1 - y0) // up)]
 
             # ombre : tout sauf la zone, à demi-résolution, bord très fondu
             hw, hh = w // 2, h // 2
