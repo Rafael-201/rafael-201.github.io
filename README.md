@@ -11,9 +11,12 @@ Les applications vivent dans leurs propres dépôts et sont servies sous le mêm
 ## Structure
 
 ```
-index.html            accueil (tableau de bord Bento)
-app/home.js|css       contenu des tuiles de l'accueil
-modules.json          registre des modules (à modifier pour en ajouter un)
+index.html            accueil : la scène (la pièce néon et ses gros plans)
+app/scene.json        les vues, leurs zones cliquables et leurs destinations
+app/scene.js|css      la scène : survol, caméra, gros plans, ouverture des sous-sites
+app/scene/            images WebP et calques de lumière et d'ombre (générés)
+outils/               scene_calques.py et images sources (non publiés)
+modules.json          registre des modules (utilisé par la barre <hub-nav>)
 core/v1/              socle commun, partagé par tous les modules
   tokens.css          couleurs, typo, thèmes sombre et clair (variables --hub-*)
   hub.css             grille Bento et éléments de base
@@ -24,6 +27,13 @@ core/v1/              socle commun, partagé par tous les modules
 robots.txt            interdit l'indexation de tout le domaine, La Veille comprise
 .github/workflows/pages.yml   publication sur GitHub Pages à chaque push
 ```
+
+## La scène d'accueil
+
+- **La pièce** (`/`) : survol d'un objet → il s'allume ; clic → la caméra s'avance et son gros plan s'ouvre.
+- **Les gros plans** (`/#panneau`, `/#bureau`, `/#banc`) : chaque zone mène à un sous-site. Une zone sans destination (`"vers": null`) affiche « bientôt ».
+- **Ajouter ou déplacer une zone** : modifier sa `forme` (points en pixels de l'image) ou sa destination (`vers`) dans `app/scene.json`, puis lancer `python3 outils/scene_calques.py` pour refaire les calques.
+- **Changer une image** : remplacer `outils/sources/<vue>.png` (même taille, ou mettre à jour `w` et `h`), puis relancer le script.
 
 `core/v1/` ne change jamais de façon incompatible : une refonte publie `core/v2/`, et chaque module migre à son rythme.
 

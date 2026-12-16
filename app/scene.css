@@ -1,0 +1,138 @@
+/* Centre de contrôle — la scène d'accueil (pièce néon, gros plans des objets) */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: #07040b; color: var(--hub-ink); }
+body { font: 400 14px/1.5 var(--hub-sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+a { color: inherit; }
+img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #ffb38a; outline-offset: 2px; border-radius: 6px; }
+.skip { position: fixed; left: 12px; top: -48px; z-index: 60; padding: 8px 12px; border-radius: 8px; background: #241226; }
+.skip:focus { top: 12px; }
+.noscript { padding: 24px; }
+
+:root { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); --lantern: #ffc289; --ink-soft: rgba(248, 232, 228, 0.82); }
+
+/* ---------- Les vues ---------- */
+.scene { position: fixed; inset: 0; overflow: hidden; outline: none; }
+.vues { position: absolute; inset: 0; }
+.vue { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; }
+.vue.active { visibility: visible; opacity: 1; }
+.vue.en-scene { visibility: visible; }
+.stage { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 1.4s var(--ease); will-change: transform; }
+.cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.cam > img.fond { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.eclats, .ombres { position: absolute; inset: 0; pointer-events: none; }
+.eclats img, .ombres img { position: absolute; opacity: 0; transition: opacity 0.6s ease; will-change: opacity; }
+.ombres img { left: 0; top: 0; width: 100%; height: 100%; }
+.eclats img.on, .ombres img.on { opacity: 1; }
+.nuit { position: absolute; inset: 0; pointer-events: none; background: rgb(12, 4, 18); opacity: 0; }
+.vue.snap .eclats img, .vue.snap .ombres img { transition: none; }
+
+/* Respiration lente de l'objet allumé */
+.eclats img.on { animation: respire 4.8s ease-in-out infinite alternate; }
+@keyframes respire { 0% { opacity: 0.9; } 100% { opacity: 1; } }
+
+.zones { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zone { outline: none; }
+.zone path { fill: transparent; stroke: none; pointer-events: all; cursor: pointer; }
+.zone.bientot path { cursor: help; }
+
+/* Vignette pour lire l'interface par-dessus l'image */
+.vue::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 4, 11, 0.55) 0%, rgba(7, 4, 11, 0) 20%, rgba(7, 4, 11, 0) 75%, rgba(7, 4, 11, 0.55) 100%),
+    radial-gradient(130% 100% at 50% 50%, transparent 62%, rgba(7, 4, 11, 0.5) 100%);
+}
+
+/* ---------- Barre du haut ---------- */
+.bar { position: absolute; top: 22px; left: 26px; right: 26px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.plate { position: relative; display: inline-block; margin: 6px 0 0 18px; isolation: isolate; }
+.plate h1 {
+  position: relative; margin: 0; padding: 10px 24px 11px; border-radius: 14px;
+  font: 500 24px/1.1 var(--hub-sans); letter-spacing: -0.01em; color: #f1e2ee;
+  background: linear-gradient(100deg, rgba(58, 22, 78, 0.5), rgba(34, 12, 40, 0.46) 50%, rgba(120, 30, 62, 0.46));
+  border: 1px solid rgba(255, 175, 215, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 40px rgba(120, 20, 70, 0.22);
+  text-shadow: 0 0 16px rgba(230, 140, 200, 0.25);
+}
+.plate::before, .plate::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px;
+  background: linear-gradient(100deg, rgba(70, 22, 80, 0.22), rgba(120, 30, 60, 0.18));
+  border: 1px solid rgba(255, 160, 205, 0.09); transition: transform 0.7s var(--ease);
+}
+.plate::before { transform: translate(-10px, -8px) rotate(-1.4deg); }
+.plate::after { transform: translate(-19px, -15px) rotate(-2.8deg); opacity: 0.5; }
+.date { flex-basis: 100%; margin: 0 0 0 42px; font: italic 300 13px/1.4 var(--hub-sans); color: rgba(248, 232, 228, 0.5); }
+.date::first-letter { text-transform: uppercase; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 500;
+  padding: 9px 16px; border-radius: 999px; color: #f8e8e4;
+  background: rgba(32, 11, 34, 0.72); border: 1px solid rgba(255, 190, 200, 0.18);
+  transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+.back:hover { transform: translateX(-3px); border-color: rgba(255, 214, 190, 0.5); }
+
+/* ---------- Étiquette au survol : fondue dans le décor ---------- */
+.etiquette {
+  position: fixed; left: 0; top: 0; z-index: 6; max-width: 360px; padding: 24px 38px 28px; pointer-events: none;
+  background: radial-gradient(farthest-side at 45% 50%, rgba(18, 6, 22, 0.55) 0%, rgba(18, 6, 22, 0.34) 50%, rgba(18, 6, 22, 0.12) 80%, rgba(18, 6, 22, 0) 100%);
+  text-shadow: 0 1px 14px rgba(10, 3, 14, 0.9), 0 0 2px rgba(10, 3, 14, 0.6);
+  opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.4s var(--ease);
+  will-change: translate, opacity;
+}
+.etiquette.show { opacity: 1; transform: none; }
+.etiquette p { margin: 0; }
+.et-kicker { font: 600 11px/1.3 var(--hub-sans); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 200, 150, 0.92); }
+.et-titre { margin-top: 4px !important; font: 400 28px/1.1 var(--hub-sans); letter-spacing: -0.015em; color: rgba(252, 240, 234, 0.97); }
+.et-lede { margin-top: 6px !important; font: 300 14px/1.45 var(--hub-sans); color: rgba(236, 214, 216, 0.82); }
+.et-lede:empty { display: none; }
+.etiquette.bientot .et-titre::after { content: " · bientôt"; font-size: 15px; color: var(--lantern); letter-spacing: 0; }
+
+/* ---------- Portes : raccourcis en bas de l'écran ---------- */
+.portes { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 5; display: flex; gap: 8px; }
+.porte {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap;
+  padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: rgba(248, 232, 228, 0.9);
+  background: linear-gradient(110deg, rgba(50, 18, 56, 0.82), rgba(32, 11, 34, 0.8) 50%, rgba(96, 26, 50, 0.78));
+  border: 1px solid rgba(255, 190, 200, 0.16);
+  transition: transform 0.35s var(--ease), border-color 0.3s;
+}
+.porte:hover, .porte.on { transform: translateY(-3px); border-color: rgba(255, 214, 190, 0.55); }
+.porte .tag { font-size: 11px; font-weight: 600; color: var(--lantern); }
+.indice {
+  position: absolute; left: 50%; bottom: 82px; transform: translateX(-50%); margin: 0; z-index: 5; pointer-events: none;
+  font: 500 11px/1 var(--hub-sans); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 220, 200, 0.7);
+  animation: indice 3.2s ease-in-out infinite; transition: opacity 0.6s;
+}
+.scene.touche .indice { opacity: 0; animation: none; }
+@keyframes indice { 50% { opacity: 0.4; } }
+
+/* Pendant une transition, l'interface s'efface */
+.scene.en-route .bar, .scene.en-route .portes, .scene.en-route .indice, .scene.en-route .etiquette { opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+.bar, .portes { transition: opacity 0.5s ease 0.15s; }
+
+/* Voile noir avant d'ouvrir un sous-site */
+.voile { position: fixed; inset: 0; z-index: 50; background: #07040b; opacity: 0; pointer-events: none; }
+
+/* ---------- Téléphone : l'image en haut, les objets en liste ---------- */
+@media (max-width: 719px) {
+  body { overflow: auto; }
+  .scene { position: relative; inset: auto; min-height: 100vh; overflow: visible; padding-top: 112px; }
+  .vues { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+  .vue::after { display: none; }
+  .bar { top: 14px; left: 14px; right: 14px; }
+  .plate h1 { font-size: 20px; padding: 8px 18px 9px; }
+  .date { margin-left: 32px; }
+  .etiquette, .indice { display: none; }
+  .portes { position: static; transform: none; display: grid; gap: 10px; padding: 18px 16px 32px; }
+  .porte { justify-content: space-between; padding: 14px 18px; border-radius: 14px; font-size: 16px; }
+  .porte:hover, .porte.on { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage, .porte, .back, .etiquette { transition: none; }
+  .eclats img.on, .indice { animation: none; }
+}

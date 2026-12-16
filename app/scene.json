@@ -1,0 +1,518 @@
+{
+  "_aide": "Scène d'accueil du Centre de contrôle. Chaque vue est une image ; chaque zone est un tracé (pixels de l'image) qui mène vers un gros plan (#vue), une page du site (/chemin/), un lien externe, ou rien encore (vers: null = « bientôt »). Après avoir modifié une forme : python3 outils/scene_calques.py (refait les calques de lumière et d'ombre).",
+  "version": 1,
+  "depart": "piece",
+  "vues": {
+    "piece": {
+      "titre": "Centre de contrôle",
+      "image": "piece.webp",
+      "w": 1669,
+      "h": 942,
+      "zones": [
+        {
+          "id": "panneau",
+          "label": "Le panneau",
+          "kicker": "Les actualités",
+          "lede": "La Veille : finance, science, spatial, hôtellerie.",
+          "vers": "#panneau",
+          "eclat": 1.45,
+          "forme": [
+            [
+              1012,
+              490
+            ],
+            [
+              1181,
+              456
+            ],
+            [
+              1184,
+              662
+            ],
+            [
+              1012,
+              670
+            ]
+          ],
+          "cadre": [
+            1004,
+            449,
+            188,
+            229
+          ]
+        },
+        {
+          "id": "bureau",
+          "label": "Le bureau",
+          "kicker": "Le travail",
+          "lede": "Russe, macroéconomie, et ce qui viendra.",
+          "vers": "#bureau",
+          "eclat": 1.55,
+          "forme": [
+            [
+              1305,
+              640
+            ],
+            [
+              1382,
+              596
+            ],
+            [
+              1530,
+              598
+            ],
+            [
+              1536,
+              668
+            ],
+            [
+              1562,
+              674
+            ],
+            [
+              1562,
+              792
+            ],
+            [
+              1305,
+              792
+            ]
+          ],
+          "cadre": [
+            1297,
+            589,
+            274,
+            212
+          ]
+        },
+        {
+          "id": "banc",
+          "label": "Le banc",
+          "kicker": "L'entraînement",
+          "lede": "Le sport.",
+          "vers": "#banc",
+          "eclat": 2.3,
+          "forme": [
+            [
+              222,
+              705
+            ],
+            [
+              330,
+              683
+            ],
+            [
+              374,
+              688
+            ],
+            [
+              374,
+              762
+            ],
+            [
+              222,
+              764
+            ]
+          ],
+          "cadre": [
+            214,
+            676,
+            169,
+            96
+          ]
+        }
+      ]
+    },
+    "panneau": {
+      "titre": "Le panneau",
+      "image": "panneau.webp",
+      "w": 3200,
+      "h": 1800,
+      "serve_w": 2560,
+      "zones": [
+        {
+          "id": "finance",
+          "label": "Finance",
+          "kicker": "La Veille",
+          "vers": "/Veille/#finance",
+          "eclat": 1.3,
+          "forme": [
+            [
+              900,
+              210
+            ],
+            [
+              1800,
+              210
+            ],
+            [
+              1720,
+              590
+            ],
+            [
+              900,
+              590
+            ]
+          ],
+          "cadre": [
+            888,
+            198,
+            924,
+            405
+          ]
+        },
+        {
+          "id": "hotellerie",
+          "label": "Hôtellerie",
+          "kicker": "La Veille",
+          "vers": "/Veille/#hotellerie",
+          "eclat": 1.3,
+          "forme": [
+            [
+              1812,
+              210
+            ],
+            [
+              2300,
+              210
+            ],
+            [
+              2300,
+              640
+            ],
+            [
+              1722,
+              640
+            ]
+          ],
+          "cadre": [
+            1711,
+            198,
+            602,
+            455
+          ]
+        },
+        {
+          "id": "spatial",
+          "label": "Spatial",
+          "kicker": "La Veille",
+          "vers": "/Veille/#spatial",
+          "eclat": 1.3,
+          "forme": [
+            [
+              900,
+              600
+            ],
+            [
+              1705,
+              600
+            ],
+            [
+              1585,
+              1040
+            ],
+            [
+              1050,
+              1040
+            ],
+            [
+              1030,
+              1120
+            ],
+            [
+              900,
+              1120
+            ]
+          ],
+          "cadre": [
+            888,
+            588,
+            829,
+            545
+          ]
+        },
+        {
+          "id": "science",
+          "label": "Science",
+          "kicker": "La Veille",
+          "vers": "/Veille/#science",
+          "eclat": 1.3,
+          "forme": [
+            [
+              1715,
+              650
+            ],
+            [
+              2300,
+              650
+            ],
+            [
+              2300,
+              1020
+            ],
+            [
+              1880,
+              1020
+            ],
+            [
+              1860,
+              910
+            ],
+            [
+              1600,
+              1000
+            ]
+          ],
+          "cadre": [
+            1589,
+            638,
+            724,
+            395
+          ]
+        },
+        {
+          "id": "une",
+          "label": "À la une",
+          "kicker": "La Veille",
+          "lede": "L'essentiel de chaque rubrique, résumé chaque matin.",
+          "vers": "/Veille/#une",
+          "eclat": 1.3,
+          "forme": [
+            [
+              1120,
+              880
+            ],
+            [
+              1440,
+              840
+            ],
+            [
+              1860,
+              910
+            ],
+            [
+              1880,
+              1040
+            ],
+            [
+              2270,
+              1040
+            ],
+            [
+              2260,
+              1310
+            ],
+            [
+              940,
+              1310
+            ],
+            [
+              1040,
+              1120
+            ]
+          ],
+          "cadre": [
+            929,
+            828,
+            1354,
+            495
+          ]
+        }
+      ],
+      "objet": [
+        860,
+        180,
+        1480,
+        1380
+      ]
+    },
+    "bureau": {
+      "titre": "Le bureau",
+      "image": "bureau.webp",
+      "w": 1671,
+      "h": 941,
+      "zones": [
+        {
+          "id": "russe",
+          "label": "Russe au quotidien",
+          "kicker": "Le cahier",
+          "lede": "Entraînement quotidien, de A1 à B1. S'ouvre sur claude.ai.",
+          "vers": "https://claude.ai/artifact/JzTGkJa9bfUZA9SNdaJQnh",
+          "eclat": 1.25,
+          "forme": [
+            [
+              388,
+              780
+            ],
+            [
+              498,
+              540
+            ],
+            [
+              715,
+              552
+            ],
+            [
+              918,
+              588
+            ],
+            [
+              858,
+              838
+            ],
+            [
+              620,
+              805
+            ]
+          ],
+          "cadre": [
+            381,
+            533,
+            545,
+            313
+          ]
+        },
+        {
+          "id": "macro",
+          "label": "Macro Lab",
+          "kicker": "Les écrans",
+          "lede": "L'environnement macroéconomique.",
+          "vers": null,
+          "eclat": 1.35,
+          "forme": [
+            [
+              485,
+              75
+            ],
+            [
+              1040,
+              58
+            ],
+            [
+              1590,
+              138
+            ],
+            [
+              1535,
+              442
+            ],
+            [
+              1030,
+              362
+            ],
+            [
+              500,
+              378
+            ]
+          ],
+          "cadre": [
+            478,
+            51,
+            1120,
+            399
+          ]
+        }
+      ],
+      "objet": [
+        40,
+        30,
+        1590,
+        860
+      ]
+    },
+    "banc": {
+      "titre": "Le banc",
+      "image": "banc.webp",
+      "w": 1672,
+      "h": 941,
+      "zones": [
+        {
+          "id": "sport",
+          "label": "Sport",
+          "kicker": "Le banc",
+          "lede": "Entraînements et suivi.",
+          "vers": null,
+          "eclat": 1.45,
+          "forme": [
+            [
+              280,
+              420
+            ],
+            [
+              455,
+              385
+            ],
+            [
+              730,
+              330
+            ],
+            [
+              1060,
+              298
+            ],
+            [
+              1060,
+              340
+            ],
+            [
+              975,
+              520
+            ],
+            [
+              1120,
+              590
+            ],
+            [
+              1110,
+              640
+            ],
+            [
+              1000,
+              650
+            ],
+            [
+              1000,
+              775
+            ],
+            [
+              675,
+              775
+            ],
+            [
+              520,
+              745
+            ],
+            [
+              225,
+              720
+            ],
+            [
+              225,
+              660
+            ],
+            [
+              330,
+              500
+            ],
+            [
+              280,
+              470
+            ]
+          ],
+          "cadre": [
+            217,
+            291,
+            911,
+            493
+          ]
+        }
+      ],
+      "objet": [
+        219,
+        293,
+        907,
+        489
+      ]
+    }
+  }
+}
