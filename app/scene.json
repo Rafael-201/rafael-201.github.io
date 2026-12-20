@@ -339,8 +339,8 @@
           "id": "russe",
           "label": "Russe au quotidien",
           "kicker": "Le cahier",
-          "lede": "Entraînement quotidien, de A1 à B1. S'ouvre sur claude.ai.",
-          "vers": "https://claude.ai/artifact/JzTGkJa9bfUZA9SNdaJQnh",
+          "lede": "Une nouvelle série d'exercices chaque matin, de A1 à B1.",
+          "vers": "/Russe/",
           "eclat": 1.25,
           "forme": [
             [
