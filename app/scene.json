@@ -433,8 +433,8 @@
           "id": "sport",
           "label": "Sport",
           "kicker": "Le banc",
-          "lede": "Entraînements et suivi.",
-          "vers": null,
+          "lede": "Pecs, dos, jambes : le carnet des séances et son calendrier.",
+          "vers": "/sport/",
           "eclat": 1.45,
           "forme": [
             [
