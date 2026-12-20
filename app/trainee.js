@@ -32,28 +32,50 @@ function onHome() {
   return !!v && v.dataset.vue === "piece" && !scene.classList.contains("en-route");
 }
 
+// Le trait est dessiné en couleurs opaques (plus sombres à mesure qu'il s'éteint) sur un calque
+// fusionné en « screen » avec la scène : là où deux morceaux se touchent, ils se recouvrent sans
+// s'additionner, donc aucun point brillant aux jointures. Les points sont reliés par des courbes
+// (milieux + points de contrôle) pour un trait lisse.
+const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+const rgb = (r, g, b, f) => `rgb(${Math.round(r * f)}, ${Math.round(g * f)}, ${Math.round(b * f)})`;
+
+function pieces(now) {
+  // Chaque morceau va du milieu précédent au milieu suivant en passant par un point de la souris.
+  const out = [];
+  const n = pts.length;
+  for (let i = 0; i < n - 1; i++) {
+    const from = i === 0 ? pts[0] : mid(pts[i - 1], pts[i]);
+    const to = i === n - 2 ? pts[n - 1] : mid(pts[i], pts[i + 1]);
+    const ctrl = i === 0 ? null : pts[i];
+    const life = 1 - (now - pts[i + 1].t) / LIFE; // 1 = tout neuf, 0 = éteint
+    if (life > 0) out.push({ from, to, ctrl, life });
+  }
+  return out;
+}
+
+function stroke(p, width, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(p.from.x, p.from.y);
+  if (p.ctrl) ctx.quadraticCurveTo(p.ctrl.x, p.ctrl.y, p.to.x, p.to.y);
+  else ctx.lineTo(p.to.x, p.to.y);
+  ctx.stroke();
+}
+
 function draw(now) {
   pts = pts.filter((p) => now - p.t < LIFE);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cv.width, cv.height);
   if (pts.length < 2) { raf = 0; if (pts.length) raf = requestAnimationFrame(draw); return; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.globalCompositeOperation = "lighter";
+  ctx.globalCompositeOperation = "source-over";
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i];
-    const life = 1 - (now - b.t) / LIFE;          // 1 = tout neuf, 0 = éteint
-    if (life <= 0) continue;
-    const k = life * life;
-    // halo doux, puis cœur fin : rose néon qui tire vers le violet en s'éteignant
-    ctx.strokeStyle = `rgba(255, 105, 180, ${0.10 * k})`;
-    ctx.lineWidth = 9 * life;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    ctx.strokeStyle = `rgba(${Math.round(190 + 65 * life)}, ${Math.round(140 + 60 * life)}, 255, ${0.55 * k})`;
-    ctx.lineWidth = 0.8 + 1.6 * life;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-  }
+  const list = pieces(now);
+  // halo doux d'abord, puis le cœur fin par-dessus : rose néon qui tire vers le violet en s'éteignant
+  for (const p of list) { const k = p.life * p.life; stroke(p, 9 * p.life, rgb(255, 105, 180, 0.12 * k)); }
+  for (const p of list) { const k = p.life * p.life; stroke(p, 0.8 + 1.6 * p.life, rgb(190 + 65 * p.life, 140 + 60 * p.life, 255, 0.6 * k)); }
   raf = requestAnimationFrame(draw);
 }
 
