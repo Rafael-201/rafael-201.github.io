@@ -12,6 +12,7 @@ Usage : python3 outils/scene_calques.py   (OpenCV et Pillow ; images sources dan
 Non publié : le workflow ne copie que index.html, modules.json, robots.txt, core et app.
 """
 import json
+import os
 import cv2
 import numpy as np
 from PIL import Image
@@ -56,7 +57,7 @@ def main():
         h, w = src.shape[:2]
         assert (w, h) == (vue["w"], vue["h"]), (vid, w, h)
         up = 2 if w < 2400 else 1
-        hd = cv2.imread(SRC + vid + "-hd.webp", cv2.IMREAD_COLOR) if up == 2 else None
+        hd = cv2.imread(SRC + vid + "-hd.webp", cv2.IMREAD_COLOR) if up == 2 and os.path.exists(SRC + vid + "-hd.webp") else None
         if hd is not None:
             if hd.shape[:2] != (h * 2, w * 2):
                 hd = cv2.resize(hd, (w * 2, h * 2), interpolation=cv2.INTER_AREA)
