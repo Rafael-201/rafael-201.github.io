@@ -176,25 +176,35 @@ async function zoomIn(fromId, toId) {
 }
 
 // Gros plan → pièce : le gros plan s'efface pendant que la caméra recule depuis l'objet.
+// Retour : exactement la plongée à l'envers. La pièce est d'abord préparée sous le gros plan, déjà
+// cadrée sur l'objet et décodée (sinon : image noire et saccades au premier affichage) ; puis le gros
+// plan s'efface pendant que la caméra recule sur la même durée, avec la courbe inverse de l'aller.
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 async function zoomOut(fromId, toId) {
   const A = st.vues[fromId], B = st.vues[toId], z = sourceZone(fromId);
   const close = aligned(B, z, A);
-  B.cam.style.transform = close;
-  snapLight(B, z.id);
-  B.sec.classList.add("en-scene");
-  B.sec.style.opacity = "1";
   A.sec.style.zIndex = "2";
-  const faded = done(A.sec.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: "ease-in-out", fill: "forwards" }));
-  await wait(60);
-  const backed = done(B.cam.animate([{ transform: close }, { transform: rest(B) }], { duration: 1250, easing: "cubic-bezier(.35,0,.2,1)", fill: "forwards", delay: 220 }));
-  setTimeout(() => light(B, null), 650);
+  B.cam.getAnimations().forEach((x) => x.cancel());
+  B.cam.style.transform = close;
+  B.stage.style.transform = "";
+  snapLight(B, z.id);
+  B.sec.style.opacity = "1";
+  B.sec.classList.add("en-scene");
+  const imgs = [B.cam.querySelector(".fond"), ...B.cam.querySelectorAll(`[data-z="${z.id}"]`)].filter((im) => im.decode);
+  await Promise.race([Promise.all(imgs.map((im) => im.decode().catch(() => {}))), wait(600)]);
+  await nextFrame(); await nextFrame();
+
+  const pulled = done(B.cam.animate([{ transform: close }, { transform: rest(B) }],
+    { duration: 1300, easing: "cubic-bezier(.75,0,.35,1)", fill: "forwards" }));
+  const faded = done(A.sec.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, easing: "ease-in-out", fill: "forwards" }));
+  const relight = setTimeout(() => light(B, null), 720);
   await faded;
   A.sec.style.zIndex = "";
+  await pulled;
+  clearTimeout(relight);
   B.sec.style.opacity = "";
-  await backed;
   activate(toId);
 }
-
 async function travel(toId) {
   const fromId = st.cur;
   if (!toId || toId === fromId || st.busy) { if (toId && toId !== fromId) activate(toId); return; }
