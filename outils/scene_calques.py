@@ -1,8 +1,9 @@
 """Prépare les images et les calques de la scène d'accueil (app/scene/).
 
 Pour chaque vue de app/scene.json :
-- <vue>.webp : l'image servie ; sous 2400 px de large, elle est servie en double résolution
-  (agrandissement Lanczos + accentuation légère) pour rester nette sur les écrans haute densité ;
+- <vue>.webp : l'image servie ; sous 2400 px de large, elle est servie en double résolution pour rester
+  nette sur les écrans haute densité : depuis outils/sources/<vue>-hd.webp (agrandissement IA fourni,
+  ramené exactement au double) s'il existe, sinon agrandissement Lanczos + accentuation légère ;
 - <vue>-<zone>-eclat.webp : la zone éclaircie, découpée à sa forme et recadrée sur elle ;
 - <vue>-<zone>-ombre.webp : tout le reste assombri, bord fondu (demi-résolution, étirée à l'affichage).
 Le cadre de chaque calque d'éclat est réécrit dans scene.json (« cadre »).
@@ -55,7 +56,14 @@ def main():
         h, w = src.shape[:2]
         assert (w, h) == (vue["w"], vue["h"]), (vid, w, h)
         up = 2 if w < 2400 else 1
-        big = crisp(src, up)
+        hd = cv2.imread(SRC + vid + "-hd.webp", cv2.IMREAD_COLOR) if up == 2 else None
+        if hd is not None:
+            if hd.shape[:2] != (h * 2, w * 2):
+                hd = cv2.resize(hd, (w * 2, h * 2), interpolation=cv2.INTER_AREA)
+            big = hd
+        else:
+            big = crisp(src, up)
+        print(vid, "source HD" if hd is not None else ("agrandissement Lanczos" if up == 2 else "taille d'origine"))
         save_webp(big, OUT + vue["image"], 86)
         H2, W2 = big.shape[:2]
 

@@ -34,6 +34,7 @@ robots.txt            interdit l'indexation de tout le domaine, La Veille compri
 - **Les gros plans** (`/#panneau`, `/#bureau`, `/#banc`) : chaque zone mène à un sous-site. Une zone sans destination (`"vers": null`) affiche « bientôt ».
 - **Ajouter ou déplacer une zone** : modifier sa `forme` (points en pixels de l'image) ou sa destination (`vers`) dans `app/scene.json`, puis lancer `python3 outils/scene_calques.py` pour refaire les calques.
 - **Changer une image** : remplacer `outils/sources/<vue>.png` (même taille, ou mettre à jour `w` et `h`), puis relancer le script.
+- **Version haute définition** : la vue large, le bureau et le banc sont servis en double résolution depuis `outils/sources/<vue>-hd.webp` (agrandissement IA fourni par Rafael, même cadrage, ramené exactement au double). Sans ce fichier, le script agrandit l'image normale (Lanczos + accentuation). Si tu changes une image, remplace aussi sa version `-hd` ou supprime-la.
 
 `core/v1/` ne change jamais de façon incompatible : une refonte publie `core/v2/`, et chaque module migre à son rythme.
 
