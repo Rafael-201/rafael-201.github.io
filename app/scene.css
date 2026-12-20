@@ -137,3 +137,6 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
   .stage, .porte, .back, .etiquette { transition: none; }
   .eclats img.on, .indice { animation: none; }
 }
+
+/* Traînée lumineuse derrière la souris (app/trainee.js), sous les étiquettes et la barre du haut */
+.trainee { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
