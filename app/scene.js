@@ -346,4 +346,12 @@ async function main() {
   setTimeout(() => Object.values(st.data.vues).forEach((v) => { const im = new Image(); im.src = `/app/scene/${v.image}`; }), 800);
 }
 
+/* Effet fantôme : le titre, la date et les noms des sites pâlissent tous en même temps. Chaque animation
+   est calée sur la même horloge (celle de la page), y compris pour les noms recréés en changeant de vue
+   ou relancés après un survol : sans ça, chacun repartait de son côté et l'effet se propageait en chaîne. */
+document.addEventListener("animationstart", (e) => {
+  if (e.animationName !== "fantome" || !e.target.getAnimations) return;
+  e.target.getAnimations().forEach((a) => { if (a.animationName === "fantome") a.startTime = 0; });
+});
+
 main();

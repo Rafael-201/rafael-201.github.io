@@ -43,7 +43,7 @@
         },
         {
           "id": "bureau",
-          "label": "Le bureau",
+          "label": "Bureau",
           "kicker": "Le travail",
           "lede": "Russe, macroéconomie, et ce qui viendra.",
           "vers": "#bureau",
@@ -330,7 +330,7 @@
       ]
     },
     "bureau": {
-      "titre": "Le bureau",
+      "titre": "Bureau",
       "image": "bureau.webp",
       "w": 1671,
       "h": 941,
