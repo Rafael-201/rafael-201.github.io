@@ -58,10 +58,11 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
   border: 1px solid rgba(255, 175, 215, 0.13);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 40px rgba(120, 20, 70, 0.22);
   text-shadow: 0 0 16px rgba(230, 140, 200, 0.25);
-  animation: fantome 3.2s ease-in-out infinite;
 }
-/* le texte respire doucement, comme un néon qui faiblit puis revient (le cadre, lui, reste fixe) */
-@keyframes fantome { 50% { color: rgba(241, 226, 238, 0.06); text-shadow: 0 0 22px rgba(230, 140, 200, 0.04); } }
+/* Effet fantôme : le titre (avec ses cadres), la date et les noms des sites pâlissent lentement
+   jusqu'à presque disparaître, puis reviennent, tous au même rythme. */
+.plate, .date, .porte { animation: fantome 6s ease-in-out infinite; }
+@keyframes fantome { 50% { opacity: 0.06; } }
 .plate::before, .plate::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px;
   background: linear-gradient(100deg, rgba(70, 22, 80, 0.22), rgba(120, 30, 60, 0.18));
@@ -104,11 +105,9 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
   border: 1px solid rgba(255, 190, 200, 0.16);
   transition: transform 0.35s var(--ease), border-color 0.3s;
 }
-.porte { animation: fantome-porte 3.2s ease-in-out infinite; }
 .porte:hover, .porte.on { transform: translateY(-3px); border-color: rgba(255, 214, 190, 0.55); }
 /* les noms des sites respirent comme le titre ; au survol (ou au clavier) ils redeviennent nets */
-.porte:hover, .porte.on, .porte:focus-visible { animation: none; color: rgba(248, 232, 228, 0.95); }
-@keyframes fantome-porte { 50% { color: rgba(248, 232, 228, 0.07); } }
+.porte:hover, .porte.on, .porte:focus-visible { animation: none; opacity: 1; }
 .porte .tag { font-size: 11px; font-weight: 600; color: var(--lantern); }
 
 /* Pendant une transition, l'interface s'efface */
@@ -135,7 +134,7 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
 
 @media (prefers-reduced-motion: reduce) {
   .stage, .porte, .back, .etiquette { transition: none; }
-  .eclats img.on, .plate h1, .porte { animation: none; }
+  .eclats img.on, .plate, .date, .porte { animation: none; }
 }
 
 /* Traînée lumineuse derrière la souris (app/trainee.js), sous les étiquettes et la barre du haut */
